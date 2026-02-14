@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Valentine 💌</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+
+      background: linear-gradient(to bottom, #3a7bd5, #6dd5fa, #fbc2eb);
+    }
+
+    /* Clouds */
+    .cloud {
+      position: fixed;
+      top: 40px;
+      width: 180px;
+      height: 60px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 50px;
+      z-index: 1;
+      animation: moveCloud linear infinite;
+      filter: blur(0.6px);
+      opacity: 0.85;
+    }
+
+    .cloud::before {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 50%;
+      top: -35px;
+      left: 20px;
+    }
+
+    .cloud::after {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 50%;
+      top: -45px;
+      left: 70px;
+    }
+
+    @keyframes moveCloud {
+      from { transform: translateX(-250px); }
+      to { transform: translateX(120vw); }
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: fixed;
+      top: -20px;
+      animation: fall linear infinite;
+      opacity: 0.95;
+      z-index: 5;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,0.25));
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10px) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .container {
+      width: 95%;
+      max-width: 900px;
+      margin: auto;
+      padding: 25px 15px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 22px;
+      padding: 22px;
+      margin-top: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      backdrop-filter: blur(7px);
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: 3.8rem;
+      margin-top: 25px;
+      color: #fff;
+
+      text-shadow:
+        0 3px 0 rgba(0,0,0,0.35),
+        0 8px 18px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-top: 10px;
+      color: #ffe6f2;
+      text-shadow: 0 6px 15px rgba(0,0,0,0.55);
+    }
+
+    p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      line-height: 1.6;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+    }
+
+    button {
+      padding: 14px 22px;
+      margin: 12px 8px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #ff5f9e, #ff2e63);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transition: 0.25s;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 24px rgba(0,0,0,0.4);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #00c853, #00bfa5);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #ff8f00, #ff6d00);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #d50000, #ff1744);
+    }
+
+    .poem {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.1rem;
+      margin-top: 15px;
+      white-space: pre-line;
+      color: #fff0f7;
+      text-shadow: 0 6px 16px rgba(0,0,0,0.6);
+    }
+
+    /* DOA FONT DIGANTI */
+    .doa {
+      margin-top: 15px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.5rem;
+      white-space: pre-line;
+      color: #ffffff;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.7);
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .play-title {
+      margin-top: 30px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffe6f2;
+      text-shadow: 0 5px 12px rgba(0,0,0,0.6);
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 10px;
+      color: #ffffff;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    }
+
+    /* Gallery */
+    .gallery-box {
+      margin-top: 25px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .gallery-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,0.35);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+      transition: 0.25s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Clouds -->
+  <div class="cloud" style="top: 50px; animation-duration: 45s;"></div>
+  <div class="cloud" style="top: 120px; width: 220px; height: 70px; opacity: 0.8; animation-duration: 60s;"></div>
+  <div class="cloud" style="top: 200px; width: 160px; height: 55px; opacity: 0.7; animation-duration: 55s;"></div>
+
+  <div class="container">
+
+    <!-- HALAMAN 1 -->
+    <div id="page1" class="card">
+      <h1>Happy Valentine 💙</h1>
+      <p>
+        haiii mandutt 😚💐<br>
+        aku cuma mau tanya satu hal penting banget...
+      </p>
+
+      <h2>kamu sayang aku ga?</h2>
+
+      <button onclick="goToPage2()">sayang 💖</button>
+      <button class="btn-blue" id="btnNo">ga sayang 😐</button>
+
+      <p class="small-note">*jawaban selain "sayang" tidak diterima 😤</p>
+    </div>
+
+    <!-- HALAMAN 2 -->
+    <div id="page2" class="card hidden">
+      <h1>Happy Valentine mandutt 💙</h1>
+
+      <div class="poem">
+di langit biru aku titip doa,
+semoga kamu selalu bahagia.
+kalau kamu lelah, aku tempat pulang,
+kalau kamu sedih, aku yang tenang.
+      </div>
+
+      <div class="doa">
+doa aku buat kamu:
+semoga kamu selalu sehat,
+dimudahkan semua urusannya,
+dilancarkan rezekinya,
+dan selalu dikelilingi hal-hal baik.
+
+semoga hubungan kita makin kuat,
+makin sayang, makin erat,
+sampai kapanpun 🤍
+      </div>
+
+      <!-- Gallery Foto -->
+      <div class="gallery-box">
+        <div class="gallery-title">galeri kenangan kita 📸💙</div>
+
+        <div class="gallery">
+          <img src="foto1.png" alt="foto 1">
+          <img src="foto2.png" alt="foto 2">
+        </div>
+
+        <p class="small-note">*ini foto favorit kita 😚</p>
+      </div>
+
+      <div class="play-title">maen yuk 😚</div>
+
+      <button class="btn-green" onclick="sendWA('nongki')">1. nongki ☕</button>
+      <button class="btn-orange" onclick="sendWA('makan mie ayam')">2. makan mie ayam 🍜</button>
+      <button class="btn-red" onclick="sendWA('jalan jalan')">3. jalan jalan 🚗</button>
+
+      <p class="small-note">*nanti langsung kebuka WhatsApp ke nomor aku ya 😁</p>
+    </div>
+
+  </div>
+
+  <!-- sound effect -->
+  <audio id="yaySound">
+    <source src="https://www.myinstants.com/media/sounds/tada-fanfare-a.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    /* Falling hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = ["💖","💘","❤️","💕","💞"][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+      heart.style.fontSize = (18 + Math.random() * 25) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(createHeart, 250);
+
+    /* Tombol ga sayang kabur */
+    const btnNo = document.getElementById("btnNo");
+
+    btnNo.addEventListener("mouseover", moveButton);
+    btnNo.addEventListener("click", () => {
+      alert("ehh gaboleh 😤 harus sayang!");
+      moveButton();
+    });
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 80);
+
+      btnNo.style.position = "fixed";
+      btnNo.style.left = x + "px";
+      btnNo.style.top = y + "px";
+    }
+
+    /* Pindah halaman */
+    function goToPage2() {
+      document.getElementById("page1").classList.add("hidden");
+      document.getElementById("page2").classList.remove("hidden");
+      window.scrollTo(0, 0);
+
+      const yay = document.getElementById("yaySound");
+      yay.volume = 0.7;
+      yay.play().catch(()=>{});
+    }
+
+    /* Kirim WhatsApp */
+    function sendWA(pilihan) {
+      const nomor = "6285852578198";
+      const pesan = `haii aku pilih ${pilihan} 😚💙`;
+      const url = `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
+      window.location.href = url;
+    }
+  </script>
+
+</body>
+</html>
